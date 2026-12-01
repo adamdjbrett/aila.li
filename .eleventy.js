@@ -51,6 +51,9 @@ module.exports = function(eleventyConfig) {
 
   // Generate SVG QR inside each shortlink folder
   eleventyConfig.addNunjucksAsyncShortcode("qrCodeImg", async function(shortUrl, slug) {
+    // URLs are served lowercase; 404.html lowercases mixed-case requests
+    slug = slug.toLowerCase();
+    shortUrl = shortUrl.toLowerCase();
     const outputDir = path.join("_site", slug);
     if (!fs.existsSync(outputDir)) {
       fs.mkdirSync(outputDir, { recursive: true });

@@ -1,0 +1,13 @@
+---
+title: Not found
+layout: base.njk
+permalink: /404.html
+eleventyExcludeFromCollections: true
+---
+<script>
+  // Shortlinks are built lowercase, so retry any mixed-case path in lowercase.
+  var p = location.pathname, l = p.toLowerCase();
+  if (p !== l) location.replace(l + location.search + location.hash);
+</script>
+<h1>Not found</h1>
+<p>No shortlink at this address. See <a href="/pages/links/">all links</a>.</p>

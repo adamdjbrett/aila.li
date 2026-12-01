@@ -10,7 +10,7 @@ layout: base.njk
   <summary><strong><!--Slug:--> {{ link.fileSlug }}</strong></summary>
     <div style="margin:0.5rem 0;">
       {% qrCodeImg site.baseUrl ~ '/' ~ link.fileSlug ~ '/', link.fileSlug %}
-    <p><a href="/{{ link.fileSlug }}/">Go to shortlink</a></p>
+    <p><a href="/{{ link.fileSlug | lower }}/">Go to shortlink</a></p>
 	</details>
   </li>
 {% endfor %}
